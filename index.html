@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How I Trade the News · @401kthief</title>
+<meta name="description" content="How I trade earnings and macro news with leveraged stock and ETF perps on Fomo: reading the options market, sizing from the stop, and letting winners run. Education only.">
+<meta property="og:title" content="How I Trade the News">
+<meta property="og:description" content="Leveraged perps, risk first. Cut losses short, let winners run. Education only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0C1117">
+<style>
+/* ============================================================
+   BRAND TOKENS: taken from the "Trade The News: Pre-Trade Slides" deck
+   (#0C1117 bg, #151E29 panels, #F3F1EA ink, #9AA7B5 muted,
+    #2A3848 lines, #C6F432 lime accent, #F43232 red, Oswald + Inter)
+   ============================================================ */
+:root{
+  color-scheme:dark;
+  --font-head:'Oswald',Arial,sans-serif;
+  --font-body:'Inter',Arial,sans-serif;
+  --bg:#0C1117;
+  --card:#151E29;
+  --ink:#F3F1EA;
+  --muted:#9AA7B5;
+  --line:#2A3848;
+  --accent:#C6F432;
+  --accent-ink:#0C1117;
+  --accent-soft:rgba(198,244,50,.10);
+  --down:#F43232;
+  --down-soft:rgba(244,50,50,.12);
+  --warn:#F3F1EA;
+  --radius:0px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+body[data-level="beginner"] .adv{display:none!important}
+a{color:var(--accent)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding:64px 0 8px}
+
+/* type */
+.kicker{font-family:var(--font-head);font-size:16px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.05;margin:0 0 14px;text-transform:uppercase}
+h1{font-size:clamp(54px,13vw,128px);font-weight:700;line-height:1.02;letter-spacing:.005em}
+h2{font-size:clamp(32px,6.5vw,56px);font-weight:700;letter-spacing:.01em}
+h3{font-size:22px;font-weight:500;letter-spacing:.08em}
+p{margin:0 0 14px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.muted{color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+.bar-accent{width:160px;height:14px;background:var(--accent);margin:0 0 22px}
+
+/* panels */
+.card{background:var(--card);border:2px solid var(--line);border-radius:0;padding:24px;margin:16px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.grid2 .card{margin:0}
+
+/* chips (slide 1) */
+.chips{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0 6px}
+.chip{flex:1 1 200px;display:flex;flex-direction:column;gap:6px;padding:18px 22px;background:var(--card);border:2px solid var(--line)}
+.chip-label{font-size:12px;font-weight:600;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin:0}
+.chip-val{font-family:var(--font-head);font-size:26px;font-weight:500;color:var(--ink);margin:0;line-height:1.15}
+
+/* callouts */
+.callout{padding:16px 18px;margin:16px 0;font-size:15px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--accent)}
+.callout.warn{border-left-color:var(--ink)}
+.callout.down{border-left-color:var(--down)}
+.callout.adv{border-left-color:var(--muted)}
+.callout b:first-child{display:block;margin-bottom:2px;font-family:var(--font-head);font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.callout.warn b:first-child{color:var(--ink)}
+.callout.down b:first-child{color:var(--down)}
+.callout.adv b:first-child{color:var(--muted)}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(12,17,23,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.topbar .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;scrollbar-width:none}
+.topbar .wrap::-webkit-scrollbar{display:none}
+.topbar a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:6px 12px;border:2px solid var(--line);background:var(--card)}
+.topbar a:hover{border-color:var(--accent);color:var(--accent)}
+#progress{position:fixed;top:0;left:0;z-index:30;height:4px;background:var(--accent);width:0;transition:width .1s}
+
+/* hero */
+.hero{padding:56px 0 24px}
+.hero .sub{font-size:22px;font-weight:600;color:var(--muted);margin:16px 0 14px}
+.toggle{display:inline-flex;border:2px solid var(--line);background:var(--card);margin:6px 0 12px}
+.toggle button{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;padding:11px 20px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-family:var(--font-head);font-size:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:0;padding:14px 26px;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+
+/* matrix */
+.matrix{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:14px}
+.matrix div{padding:14px;background:var(--bg);border:2px solid var(--line)}
+.matrix .h{font-family:var(--font-head);font-weight:500;background:transparent;border:0;padding:6px 4px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.14em}
+.matrix .up{background:var(--accent-soft);border-color:var(--accent)}
+.matrix .dn{background:var(--down-soft);border-color:var(--down)}
+.matrix b{display:block;font-family:var(--font-head);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.matrix .up b{color:var(--accent)}
+.matrix .dn b{color:var(--down)}
+@media(max-width:600px){.matrix{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr);font-size:12.5px}.matrix div{padding:10px}}
+
+/* tables */
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+th,td{text-align:left;padding:12px;border-bottom:2px solid var(--line);vertical-align:top}
+th{font-family:var(--font-head);font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+
+/* steps and checklist */
+.step{display:flex;gap:16px}
+.step .n{flex:0 0 44px;height:44px;background:var(--accent);color:var(--accent-ink);font-family:var(--font-head);font-weight:700;font-size:24px;display:grid;place-items:center}
+.step .body{flex:1}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:15px}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.count{font-family:var(--font-head);font-weight:600;color:var(--accent);letter-spacing:.06em}
+
+/* calculators */
+.calc label{display:block;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.field{margin-bottom:14px}
+.in{display:flex;align-items:center;background:var(--bg);border:2px solid var(--line);padding:0 12px}
+.in:focus-within{border-color:var(--accent)}
+.in span{color:var(--muted);font-weight:600}
+.in input,.in select{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:600;padding:12px 8px;outline:0;color:var(--ink)}
+.in select{padding-left:0}
+.in select option{background:var(--bg);color:var(--ink)}
+.out{background:var(--bg);color:var(--ink);border:2px solid var(--accent);padding:20px;margin-top:6px}
+.out .big{font-family:var(--font-head);font-size:52px;font-weight:700;letter-spacing:.01em;line-height:1.05;color:var(--accent)}
+.out .big.neg{color:var(--down)}
+.out .big.pos{color:var(--accent)}
+.out .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-top:2px solid var(--line)}
+.out .row:first-of-type{margin-top:12px}
+.out .lbl{color:var(--muted)}
+.out > .lbl:first-child{font-family:var(--font-head);font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.msg{font-size:14px;margin-top:10px;min-height:20px}
+.neg{color:var(--down)}.pos{color:var(--accent)}
+.seg{display:flex;gap:8px;margin-bottom:14px}
+.seg button{flex:1;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-family:var(--font-head);font-size:16px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+pre{background:var(--bg);border:2px solid var(--line);padding:16px;white-space:pre-wrap;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);margin:12px 0}
+
+/* faq */
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-family:var(--font-head);font-size:24px;line-height:1;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted)}
+dl{margin:0}
+dt{font-family:var(--font-head);font-weight:500;font-size:18px;letter-spacing:.08em;text-transform:uppercase;margin-top:16px;color:var(--ink)}
+dd{margin:2px 0 0;color:var(--muted)}
+.chart{width:100%;height:auto;display:block}
+.chart text{font:600 11px var(--font-body);fill:var(--muted)}
+
+/* footer (mirrors the slide footer) */
+footer{padding:48px 0 80px;color:var(--muted);font-size:13px;border-top:2px solid var(--line);margin-top:56px}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;font-weight:600;margin-bottom:16px}
+</style>
+</head>
+<body data-level="beginner">
+<div id="progress"></div>
+<nav class="topbar" aria-label="Sections"><div class="wrap">
+  <a href="#why">Why it moves</a><a href="#perps">How perps work</a><a href="#framework">Framework</a>
+  <a href="#greeks">Read the options</a><a href="#expected">Implied move</a><a href="#risk">Size the trade</a>
+  <a href="#runners">Let winners run</a><a href="#times">Event times</a><a href="#card">Event card</a><a href="#faq">FAQ</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">Trading the news · The playbook</p>
+  <div class="bar-accent"></div>
+  <h1>How I trade the news</h1>
+  <p class="sub">Growing an account off the news</p>
+  <p class="lead">I trade leveraged stock and ETF perps on Fomo around earnings and macro events. I read the options market to work out what's priced in, then I trade the reaction with a hard stop and let the winners run.</p>
+  <div class="chips">
+    <div class="chip"><p class="chip-label">What I trade</p><p class="chip-val">Leveraged stock + ETF perps</p></div>
+    <div class="chip"><p class="chip-label">Where</p><p class="chip-val">Fomo</p></div>
+    <div class="chip"><p class="chip-label">Options</p><p class="chip-val">Analysis only</p></div>
+    <div class="chip"><p class="chip-label">The rule</p><p class="chip-val">Cut losses, run winners</p></div>
+  </div>
+
+  <h2 style="margin-top:28px;font-size:24px">First, what's your experience level?</h2>
+  <div class="toggle" role="group" aria-label="Experience level">
+    <button type="button" data-level-btn="beginner" aria-pressed="true">I'm new to this</button>
+    <button type="button" data-level-btn="experienced" aria-pressed="false">I trade already</button>
+  </div>
+  <p class="small" style="margin:0 0 16px">Experienced mode adds extra boxes on positioning, funding and trade management. Everything else stays the same.</p>
+  <a class="btn" href="#why">Start ↓</a>
+</div></header>
+
+<main class="wrap">
+
+<!-- WHY IT MOVES -->
+<section id="why">
+  <p class="kicker">The core idea</p>
+  <h2>Good news can send a stock down.</h2>
+  <p class="lead">Prices already contain what everyone expects. Only the <b>surprise</b> moves them: the gap between expected and actual, relative to what was priced in. With leverage, that move gets multiplied, in both directions.</p>
+  <div class="card">
+    <div class="matrix" role="table" aria-label="Expectations matrix">
+      <div class="h"></div><div class="h">Beats expectations</div><div class="h">Misses expectations</div>
+      <div class="h">Bar was low</div><div class="up"><b>Relief rally</b>Often a sharp pop. Shorts cover.</div><div class="dn"><b>Small drop</b>Already feared. Can reverse fast.</div>
+      <div class="h">Bar was high</div><div class="dn"><b>"Sell the news"</b>A beat that's not big enough can still fall.</div><div class="dn"><b>Air pocket</b>Crowded and priced for perfection. The biggest downside.</div>
+    </div>
+    <p class="small" style="margin:12px 0 0">Simplified. Guidance, tone and positioning often matter as much as the headline number.</p>
+  </div>
+  <div class="card tw"><table>
+    <thead><tr><th>Event type</th><th>Examples</th><th>What you can know in advance</th></tr></thead>
+    <tbody>
+      <tr><td><b>Earnings</b></td><td>Quarterly results, guidance</td><td>Date, consensus EPS and revenue, options-implied move, past reactions</td></tr>
+      <tr><td><b>Macro</b></td><td>CPI, jobs, FOMC. Trade through index or ETF markets.</td><td>Exact release time, consensus, how markets reacted last time</td></tr>
+      <tr><td><b>Company news</b></td><td>Product launches, investor days, M&amp;A</td><td>Sometimes the date. Rarely the outcome.</td></tr>
+      <tr><td><b>Breaking headlines</b></td><td>Geopolitics, surprise policy</td><td>Nothing. Spreads widen and fills get worse.</td></tr>
+    </tbody></table></div>
+  <div class="callout warn"><b>Reality check</b>In the first seconds after a major release, automated systems with direct data feeds react first. I'm not competing on speed. My edge is preparation, a plan written before the print, and position size.</div>
+</section>
+
+<!-- HOW PERPS WORK -->
+<section id="perps">
+  <p class="kicker">The instrument</p>
+  <h2>How perps work on Fomo.</h2>
+  <p class="lead">A perpetual future (perp) tracks the price of an asset with no expiry date. You post margin, pick leverage and go long or short. Details below come from Fomo's published pages as of December 2026. Leverage, fees and hours are set per market and can change, so always check the market page in the app.</p>
+  <div class="card tw"><table>
+    <thead><tr><th>Thing</th><th>How it works</th><th>Why it matters for news trades</th></tr></thead>
+    <tbody>
+      <tr><td><b>Leverage</b></td><td>Set per market. Fomo's page lists examples like S&amp;P 500 at 50x and NVDA at 20x.</td><td>Higher leverage means a smaller move wipes you out. I pick leverage from my stop, not the other way round.</td></tr>
+      <tr><td><b>Margin mode</b></td><td>Isolated or cross, chosen per position. Some markets are isolated only.</td><td>Isolated caps the loss to that position's margin. Cross puts more of the balance at risk.</td></tr>
+      <tr><td><b>Fees</b></td><td>0.05% per trade plus the protocol's fee, charged on the <i>full position size</i>, when opening and when closing.</td><td>At high leverage, fees are a real chunk of margin. Quick in-and-out trades pay them twice.</td></tr>
+      <tr><td><b>Funding</b></td><td>Paid hourly. Longs pay shorts when the perp trades above spot, and shorts pay longs when below.</td><td>Holding a crowded side through an event can cost you by the hour.</td></tr>
+      <tr><td><b>Liquidation</b></td><td>Position closes automatically when margin drops below the maintenance level. Triggers on the mark price.</td><td>My stop has to sit well inside the liquidation price, or the stop is pointless.</td></tr>
+      <tr><td><b>Stop loss / take profit</b></td><td>Trigger on the mark price and fill as market orders.</td><td>Fast moves can fill past the stop. Size for that.</td></tr>
+      <tr><td><b>Auto-deleveraging</b></td><td>Stock and commodity perps may lack an insurance fund, so the protocol can reduce or close positions, even winning ones.</td><td>Another reason not to run maximum size.</td></tr>
+      <tr><td><b>Minimum size</b></td><td>15 USDC per position, including leverage.</td><td>You can practise the process small.</td></tr>
+      <tr><td><b>What you don't get</b></td><td>No dividends or voting rights. Not available in the U.S. or to U.S. persons, and may be restricted elsewhere.</td><td>You're trading price only. Check you're allowed to use it where you live.</td></tr>
+    </tbody></table></div>
+  <div class="callout down"><b>The leverage maths</b>At 10x, a 5% move against you costs half your margin. At 40x, a move of about 2.5% can wipe it out. That is why the sizing calculator below starts from your stop, then works out the leverage you can afford.</div>
+  <div class="callout adv"><b>Experienced note</b>Fomo is the app. Matching, liquidations and custody run on third-party protocols (Hyperliquid and Trade[XYZ] per Fomo's guide). Stock perps are synthetic, so the perp can trade away from the underlying, especially outside US hours and around the print. Treat funding and the premium to the underlying as a positioning signal.</div>
+</section>
+
+<!-- FRAMEWORK -->
+<section id="framework">
+  <p class="kicker">The framework</p>
+  <h2>4 steps before I open a position.</h2>
+  <p class="lead">Tick these off as you go. Your progress is saved on this device. <span class="count" id="ckCount">0 / 0</span> done.</p>
+
+  <div class="card"><div class="step"><div class="n">1</div><div class="body">
+    <h3>Know the event and the expectation</h3>
+    <p class="muted">You can't call something a surprise without a baseline.</p>
+    <label class="check"><input type="checkbox" data-ck="s1a"><span>Confirm the exact date and time from an official source (company investor relations page, BLS, Fed calendar)</span></label>
+    <label class="check"><input type="checkbox" data-ck="s1b"><span>Write down consensus and the prior reading</span></label>
+    <label class="check"><input type="checkbox" data-ck="s1c"><span>Note what the stock has done into the event. Has it already moved?</span></label>
+  </div></div></div>
+
+  <div class="card"><div class="step"><div class="n">2</div><div class="body">
+    <h3>Read the options market (analysis only)</h3>
+    <p class="muted">I don't trade options. I read them to see what's priced in and where the crowd is leaning.</p>
+    <label class="check"><input type="checkbox" data-ck="s2a"><span>Get the implied move for the event expiry</span></label>
+    <label class="check"><input type="checkbox" data-ck="s2b"><span>Compare it with the last 6 to 8 actual reactions</span></label>
+    <label class="check"><input type="checkbox" data-ck="s2c"><span>Check skew and positioning: is the crowd leaning one way?</span></label>
+  </div></div></div>
+
+  <div class="card"><div class="step"><div class="n">3</div><div class="body">
+    <h3>Write the scenarios and the rules</h3>
+    <p class="muted">Decide before the release, when I'm calm. Not during it.</p>
+    <label class="check"><input type="checkbox" data-ck="s3a"><span>Bull, base and bear case, each with a price level or trigger</span></label>
+    <label class="check"><input type="checkbox" data-ck="s3b"><span>Entry, stop (where I'm wrong) and first target</span></label>
+    <label class="check"><input type="checkbox" data-ck="s3c"><span>"No trade" conditions: spread too wide, no clear reaction, the move already happened</span></label>
+  </div></div></div>
+
+  <div class="card"><div class="step"><div class="n">4</div><div class="body">
+    <h3>Size from the stop, then pick the leverage</h3>
+    <p class="muted">Risk a small fixed % of the account. The stop sets the size. Leverage only decides how much margin it ties up.</p>
+    <label class="check"><input type="checkbox" data-ck="s4a"><span>Risk a small, fixed % of the account on the trade</span></label>
+    <label class="check"><input type="checkbox" data-ck="s4b"><span>Stop is well inside the liquidation price (use the calculator)</span></label>
+    <label class="check"><input type="checkbox" data-ck="s4c"><span>Isolated margin, stop loss and take profit set as soon as I'm filled</span></label>
+    <label class="check"><input type="checkbox" data-ck="s4d"><span>Log the trade afterwards: what happened vs the plan</span></label>
+  </div></div></div>
+</section>
+
+<!-- GREEKS -->
+<section id="greeks">
+  <p class="kicker">Reading the options market</p>
+  <h2>Greeks as analysis, not as a trade.</h2>
+  <p class="lead">Options prices are the market's best public guess at what happens around an event. I don't hold options, but I use what they say to set expectations and shape my perp plan.</p>
+  <div class="card tw"><table>
+    <thead><tr><th>Signal</th><th>What it tells me</th><th>How it changes my perp plan</th></tr></thead>
+    <tbody>
+      <tr><td><b>Implied move</b></td><td>The size of move the options market expects across the event.</td><td>Sets how far the stop and target should sit, and whether a move is already "priced in".</td></tr>
+      <tr><td><b>IV vs its own history</b></td><td>Whether volatility is cheap or expensive for this stock.</td><td>High IV into the print means the bar is high. A normal-sized beat may not be enough.</td></tr>
+      <tr><td><b>Skew (put vs call IV)</b></td><td>Whether the market is paying up for downside or upside protection.</td><td>Heavy put demand means fear is priced. A decent print can squeeze. Heavy call demand means the crowd is already long.</td></tr>
+      <tr><td><b>Delta and open interest</b></td><td>Where the crowd's bets are. Big call or put clusters at certain strikes.</td><td>Crowded one way raises "sell the news" risk. I size smaller going with the crowd.</td></tr>
+      <tr><td><b>Gamma</b></td><td>Large positions at one strike can pull price toward it near expiry, then speed it up once it breaks.</td><td>I expect chop near big strikes and respect a clean break through one.</td></tr>
+      <tr><td><b>Vega and IV crush</b></td><td>After the print, uncertainty disappears and implied volatility drops fast.</td><td>The wildest moves often come in the first minutes. I trail the stop instead of chasing late.</td></tr>
+    </tbody></table></div>
+  <div class="callout"><b>The point</b>Greeks answer "what does the market expect?" My perp trade answers "what do I do if the market is wrong?"</div>
+  <div class="callout adv"><b>Experienced note</b>Compare front-week IV to the next expiry to isolate event premium. Consistently under-delivering realised moves tell you the market has been overpaying for events, but that's context, not a free signal. Remember options and perps can disagree: a stock perp reflects perp traders, not just option flows.</div>
+</section>
+
+<!-- IMPLIED MOVE -->
+<section id="expected">
+  <p class="kicker">Calculator 1</p>
+  <h2>What's priced in? The implied move.</h2>
+  <p class="lead">An at-the-money straddle (call + put at the same strike) is a quick read on the move the options market expects across the event. The last field shows what that move means on your margin.</p>
+  <div class="card calc">
+    <div class="grid2">
+      <div class="field"><label for="em-price">Stock price</label><div class="in"><span>$</span><input id="em-price" type="number" inputmode="decimal" value="200" step="any" min="0"></div></div>
+      <div class="field"><label for="em-straddle">ATM straddle price (call + put)</label><div class="in"><span>$</span><input id="em-straddle" type="number" inputmode="decimal" value="12" step="any" min="0"></div></div>
+      <div class="field"><label for="em-actual">Optional: actual move after the event (+ or −)</label><div class="in"><input id="em-actual" type="number" inputmode="decimal" placeholder="e.g. -9.5" step="any"><span>%</span></div></div>
+      <div class="field"><label for="em-lev">My leverage</label><div class="in"><input id="em-lev" type="number" inputmode="decimal" value="5" step="any" min="1"><span>x</span></div></div>
+    </div>
+    <div class="out" id="em-out" aria-live="polite"></div>
+    <p class="small" style="margin:12px 0 0">Rule of thumb: the straddle approximates the <i>average absolute</i> expected move. A one standard deviation range is roughly 1.25× the straddle. Example numbers. Use live quotes.</p>
+  </div>
+  <div class="callout adv"><b>Experienced note</b>The straddle includes both sides and some vol-risk premium, so it's a proxy, not a forecast. Fat tails mean a "within the implied move" outcome can still be a large, tradable move on a leveraged perp.</div>
+</section>
+
+<!-- RISK -->
+<section id="risk">
+  <p class="kicker">Calculator 2</p>
+  <h2>Size the trade from the stop.</h2>
+  <p class="lead">Pick the loss you can accept, set the stop, and the size follows. The calculator then shows the margin needed, an estimated liquidation price and whether your stop sits safely inside it.</p>
+  <div class="card calc">
+    <div class="seg" role="group" aria-label="Direction">
+      <button type="button" id="rk-long" aria-pressed="true">Long</button>
+      <button type="button" id="rk-short" aria-pressed="false">Short</button>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="rk-acct">Account size</label><div class="in"><span>$</span><input id="rk-acct" type="number" inputmode="decimal" value="5000" step="any" min="0"></div></div>
+      <div class="field"><label for="rk-risk">Risk per trade</label><div class="in"><input id="rk-risk" type="number" inputmode="decimal" value="1" step="any" min="0"><span>%</span></div></div>
+      <div class="field"><label for="rk-entry">Entry price</label><div class="in"><span>$</span><input id="rk-entry" type="number" inputmode="decimal" value="100" step="any" min="0"></div></div>
+      <div class="field"><label for="rk-stop">Stop price</label><div class="in"><span>$</span><input id="rk-stop" type="number" inputmode="decimal" value="97" step="any" min="0"></div></div>
+      <div class="field"><label for="rk-lev">Leverage</label><div class="in"><input id="rk-lev" type="number" inputmode="decimal" value="10" step="any" min="1"><span>x</span></div></div>
+      <div class="field"><label for="rk-gap">Gap allowance (slippage past the stop)</label><div class="in"><input id="rk-gap" type="number" inputmode="decimal" value="0.5" step="any" min="0"><span>% of price</span></div></div>
+    </div>
+    <div class="adv">
+      <div class="grid2">
+        <div class="field"><label for="rk-fee">Total fee per side</label><div class="in"><input id="rk-fee" type="number" inputmode="decimal" value="0.10" step="any" min="0"><span>%</span></div></div>
+        <div class="field"><label for="rk-mm">Maintenance margin</label><div class="in"><input id="rk-mm" type="number" inputmode="decimal" value="1" step="any" min="0"><span>% of notional</span></div></div>
+        <div class="field"><label for="rk-fr">Funding rate (paying side)</label><div class="in"><input id="rk-fr" type="number" inputmode="decimal" value="0.01" step="any"><span>% per hour</span></div></div>
+        <div class="field"><label for="rk-hrs">Planned hold</label><div class="in"><input id="rk-hrs" type="number" inputmode="decimal" value="6" step="any" min="0"><span>hours</span></div></div>
+      </div>
+    </div>
+    <p class="small" id="rk-defaults" style="margin:0 0 10px">Beginner mode uses example fee (0.10% per side), maintenance margin (1%) and funding (0.01% per hour). Switch to "I trade already" to edit them.</p>
+    <div class="out" id="rk-out" aria-live="polite"></div>
+    <div class="msg" id="rk-msg"></div>
+    <p class="small" style="margin:6px 0 0">Estimates only. Fomo's fee is 0.05% plus the protocol's fee, and maintenance margin and funding vary by market. The app shows the real liquidation price. Always check it before you confirm.</p>
+  </div>
+  <div class="callout down"><b>Stops are not guarantees</b>Stop losses trigger on the mark price and fill as market orders. In a fast move they can fill past your stop, which is why the calculator adds a gap allowance. Keep the stop well inside the liquidation price.</div>
+</section>
+
+<!-- RUNNERS -->
+<section id="runners">
+  <p class="kicker">Trade management</p>
+  <h2>Cut losses short. Let winners run.</h2>
+  <p class="lead">The loss is fixed at 1R the moment I place the stop. The win is left open. That asymmetry is the whole plan, and it means I can be wrong more often than I'm right and still grow the account.</p>
+  <div class="grid2">
+    <div class="card"><h3>Losers</h3>
+      <p class="muted">The stop is set the moment I'm filled and I never widen it. If the reason I entered is gone, I'm out, even before the stop.</p></div>
+    <div class="card"><h3>Winners</h3>
+      <p class="muted">At +1R the stop moves to breakeven. I take a partial at a pre-set target, then trail the stop under higher lows (or above lower highs on a short) and let the rest run.</p></div>
+  </div>
+  <div class="card calc">
+    <h3>Expectancy calculator</h3>
+    <p class="muted">Average result per trade, measured in R (units of risk). Fees not included.</p>
+    <div class="grid2">
+      <div class="field"><label for="ex-wr">Win rate</label><div class="in"><input id="ex-wr" type="number" inputmode="decimal" value="40" step="any" min="0" max="100"><span>%</span></div></div>
+      <div class="field"><label for="ex-win">Average win</label><div class="in"><input id="ex-win" type="number" inputmode="decimal" value="2.5" step="any" min="0"><span>R</span></div></div>
+      <div class="field"><label for="ex-loss">Average loss</label><div class="in"><input id="ex-loss" type="number" inputmode="decimal" value="1" step="any" min="0"><span>R</span></div></div>
+      <div class="field"><label for="ex-r">Dollars risked per trade (1R)</label><div class="in"><span>$</span><input id="ex-r" type="number" inputmode="decimal" value="50" step="any" min="0"></div></div>
+    </div>
+    <div class="out" id="ex-out" aria-live="polite"></div>
+  </div>
+  <div class="card tw"><table>
+    <thead><tr><th>If your average win is…</th><th>You break even at a win rate of…</th></tr></thead>
+    <tbody>
+      <tr><td>1R (small winners)</td><td>50%</td></tr>
+      <tr><td>2R</td><td>33%</td></tr>
+      <tr><td>3R</td><td>25%</td></tr>
+      <tr><td>4R</td><td>20%</td></tr>
+    </tbody></table></div>
+  <p class="small">Break-even win rate = 1 ÷ (1 + average win in R), with a 1R average loss. Before fees and slippage, which push the real figure up.</p>
+  <div class="callout adv"><b>Experienced note</b>Letting winners run only works if you don't give up the open profit to funding and fees. On a multi-day hold, check the funding rate. If you're on the crowded side, you're paying for the privilege. Partials at 2R pay for the stops, and the runner is the edge.</div>
+</section>
+
+<!-- TIMES -->
+<section id="times">
+  <p class="kicker">Calendar</p>
+  <h2>When it actually happens, in your time.</h2>
+  <p class="lead">Most US data and earnings land during or just outside US hours, which can be the middle of the night elsewhere. Times below are typical US Eastern, converted live for today's date.</p>
+  <div class="card calc">
+    <div class="field"><label for="tz-sel">Show times in</label><div class="in"><select id="tz-sel">
+      <option value="device">My device's time zone</option>
+      <option value="Australia/Melbourne">Melbourne</option>
+      <option value="Australia/Sydney">Sydney</option>
+      <option value="Australia/Perth">Perth</option>
+      <option value="Pacific/Auckland">Auckland</option>
+      <option value="Europe/London">London</option>
+      <option value="America/Los_Angeles">Los Angeles</option>
+      <option value="UTC">UTC</option>
+    </select></div></div>
+    <div class="tw"><table id="tz-table"><thead><tr><th>Event</th><th>US Eastern</th><th id="tz-head">Your time</th></tr></thead><tbody></tbody></table></div>
+    <p class="small" style="margin:6px 0 0">Always confirm the exact date and time from the official source. Release times can change and earnings times vary by company. Check Fomo's market page for when that perp is tradable. US and Australian daylight saving changes happen on different dates, so the gap shifts a few times a year.</p>
+  </div>
+</section>
+
+<!-- EVENT CARD -->
+<section id="card">
+  <p class="kicker">Tool</p>
+  <h2>Build your event card.</h2>
+  <p class="lead">One clean summary per event: what's expected, what's priced in, my triggers, my stop and my max risk. Copy it into your notes, journal or stream overlay.</p>
+  <div class="card calc">
+    <div class="grid2">
+      <div class="field"><label for="ec-tk">Perp market</label><div class="in"><input id="ec-tk" type="text" value="NVDA" maxlength="12"></div></div>
+      <div class="field"><label for="ec-ev">Event</label><div class="in"><input id="ec-ev" type="text" value="Q3 earnings" maxlength="40"></div></div>
+      <div class="field"><label for="ec-when">When</label><div class="in"><input id="ec-when" type="text" value="After the close, 4:20pm ET" maxlength="50"></div></div>
+      <div class="field"><label for="ec-cons">Consensus</label><div class="in"><input id="ec-cons" type="text" value="EPS $1.00 / Rev $30B" maxlength="50"></div></div>
+      <div class="field"><label for="ec-imp">Implied move</label><div class="in"><span>±</span><input id="ec-imp" type="number" inputmode="decimal" value="6" step="any"><span>%</span></div></div>
+      <div class="field"><label for="ec-lev">Leverage</label><div class="in"><input id="ec-lev" type="number" inputmode="decimal" value="5" step="any" min="1"><span>x</span></div></div>
+      <div class="field"><label for="ec-risk">Max risk on this trade</label><div class="in"><input id="ec-risk" type="number" inputmode="decimal" value="1" step="any"><span>% of account</span></div></div>
+      <div class="field"><label for="ec-stop">Stop</label><div class="in"><input id="ec-stop" type="text" value="Below the first 15 min low" maxlength="60"></div></div>
+    </div>
+    <div class="field"><label for="ec-bull">Bull trigger</label><div class="in"><input id="ec-bull" type="text" value="Beat + raised guide, holds above pre-market high" maxlength="90"></div></div>
+    <div class="field"><label for="ec-bear">Bear trigger</label><div class="in"><input id="ec-bear" type="text" value="Guide light, loses first 15 min low" maxlength="90"></div></div>
+    <div class="field"><label for="ec-plan">Exit plan</label><div class="in"><input id="ec-plan" type="text" value="Partial at 2R, stop to breakeven at 1R, trail the rest" maxlength="90"></div></div>
+    <div class="field"><label for="ec-inv">No-trade rule</label><div class="in"><input id="ec-inv" type="text" value="Spread wide or no clear direction after 15 min = no trade" maxlength="90"></div></div>
+    <pre id="ec-out"></pre>
+    <button class="btn" type="button" id="ec-copy">Copy card</button> <span class="small" id="ec-msg" role="status"></span>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section id="mistakes">
+  <p class="kicker">Learn it cheap</p>
+  <h2>What usually goes wrong.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Too much leverage</h3><p class="muted">A normal pre-event wobble liquidates you before the thesis plays out. Lower leverage, same risk in dollars.</p></div>
+    <div class="card"><h3>Stop outside liquidation</h3><p class="muted">If liquidation is closer than the stop, the stop never gets a chance. Check the liquidation price before you confirm.</p></div>
+    <div class="card"><h3>Trading the headline</h3><p class="muted">The number looked good so you bought. The market wanted better than good.</p></div>
+    <div class="card"><h3>Widening the stop</h3><p class="muted">Moving the stop turns a 1R loss into a 3R loss. The stop is the plan.</p></div>
+    <div class="card"><h3>Cutting winners early</h3><p class="muted">Taking +1R every time while taking full losses is a slow loss. Let the runner run.</p></div>
+    <div class="card"><h3>Ignoring funding and fees</h3><p class="muted">At high leverage, fees on the full position and hourly funding eat the edge on small, slow trades.</p></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <p class="kicker">Real questions</p>
+  <h2>Still sceptical? Good.</h2>
+  <div class="card">
+    <details><summary>Can you actually make money trading the news?</summary><p>Some people do, with discipline, small risk per trade and a repeatable process. Research on retail day trading consistently finds most participants lose money, and leverage amplifies that. Treat it as a skill to practise at small size, not a shortcut.</p></details>
+    <details><summary>Why perps instead of options?</summary><p>Perps have no expiry or time decay and don't suffer IV crush. The price you trade is the price of the stock. The trade-offs are leverage, funding and liquidation risk. I still read options to see what's priced in.</p></details>
+    <details><summary>What leverage should I use?</summary><p>Whatever lets your stop sit comfortably inside the liquidation price at the risk you've chosen. Use the sizing calculator: leverage decides the margin tied up, the stop decides the size.</p></details>
+    <details><summary>Should I hold through earnings?</summary><p>Holding through the print means accepting a gap you can't control, and stops may fill past your level. If you do, size so that a move well beyond the implied move is survivable. Many prefer to trade the reaction after the print.</p></details>
+    <details><summary>Isolated or cross margin?</summary><p>Isolated limits the loss to that position's margin. Cross shares the whole balance, which can save a position from liquidation but puts more at risk. For news trades I prefer isolated.</p></details>
+    <details><summary>Where do I find consensus and the calendar?</summary><p>Official sources first: company investor relations pages, the Bureau of Labor Statistics and the Federal Reserve calendar. Financial news sites and brokers also publish earnings and economic calendars.</p></details>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <p class="kicker">Quick terms</p>
+  <h2>Glossary.</h2>
+  <div class="card"><dl>
+    <dt>Perp</dt><dd>A perpetual future. Tracks an asset's price with no expiry, traded with margin and leverage.</dd>
+    <dt>Leverage</dt><dd>Position size divided by the margin you post. 10x means $1,000 controls $10,000.</dd>
+    <dt>Margin</dt><dd>The collateral that backs your position.</dd>
+    <dt>Liquidation</dt><dd>Forced closure when margin falls below the maintenance level.</dd>
+    <dt>Mark price</dt><dd>The reference price used for liquidations and stop triggers.</dd>
+    <dt>Funding rate</dt><dd>Payments between longs and shorts that keep the perp near the spot price. Paid hourly on Fomo.</dd>
+    <dt>Consensus</dt><dd>The average analyst forecast for a number, like EPS or CPI.</dd>
+    <dt>Priced in</dt><dd>Expectations already reflected in today's price.</dd>
+    <dt>Implied move</dt><dd>The size of move the options market is pricing for an event.</dd>
+    <dt>Implied volatility (IV)</dt><dd>The market's expected volatility, derived from option prices.</dd>
+    <dt>Skew</dt><dd>The difference in implied volatility between puts and calls.</dd>
+    <dt>R-multiple</dt><dd>Profit or loss in units of initial risk. A 2R win is twice what you risked.</dd>
+    <dt>Slippage</dt><dd>The difference between the price you expected and the price you got.</dd>
+  </dl></div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-row"><span>@401kthief</span><span class="muted">Growing an account off the news</span></div>
+  <p>I am not a licensed financial advisor. This is for education only and is not a recommendation to buy or sell anything. Leveraged perpetual futures are high risk: you can lose your entire margin, and stop losses can fill past your level. Fomo's perps are not available in the U.S. or to U.S. persons and may be restricted elsewhere. Platform details are taken from Fomo's published pages as of December 2026 and can change, so check the app. Calculators use example numbers and simplified models. Past performance doesn't guarantee future results. For personal advice, speak to a licensed professional.</p>
+</div></footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){return document.querySelector(s)};
+  var num = function(id){var v=parseFloat($(id).value);return isFinite(v)?v:NaN};
+  var usd = function(n){return isFinite(n)?n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}):'–'};
+  var pct = function(n,d){return isFinite(n)?n.toFixed(d==null?2:d)+'%':'–'};
+  var row = function(l,v,cls){return '<div class="row"><span class="lbl">'+l+'</span><span'+(cls?' class="'+cls+'"':'')+'>'+v+'</span></div>'};
+  var store = {
+    get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+    set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  };
+
+  /* progress bar */
+  var prog = $('#progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max>0 ? Math.min(100, h.scrollTop/max*100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* experience level */
+  var lvlBtns = document.querySelectorAll('[data-level-btn]');
+  function setLevel(l){
+    document.body.setAttribute('data-level', l);
+    lvlBtns.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-level-btn')===l))});
+    var d=$('#rk-defaults'); if(d) d.style.display = l==='beginner' ? '' : 'none';
+    store.set('ttn-level', l);
+  }
+  lvlBtns.forEach(function(b){b.addEventListener('click',function(){setLevel(b.getAttribute('data-level-btn'))})});
+  var saved = store.get('ttn-level'); setLevel(saved==='experienced' ? 'experienced' : 'beginner');
+
+  /* checklists */
+  var cks = document.querySelectorAll('[data-ck]');
+  var ckCount = $('#ckCount');
+  function updateCount(){
+    var done = 0; cks.forEach(function(c){if(c.checked) done++});
+    ckCount.textContent = done + ' / ' + cks.length;
+  }
+  cks.forEach(function(c){
+    var k = 'ttn-ck-' + c.getAttribute('data-ck');
+    c.checked = store.get(k)==='1';
+    c.addEventListener('change',function(){store.set(k, c.checked?'1':'0'); updateCount()});
+  });
+  updateCount();
+
+  /* calc 1: implied move */
+  function calcEM(){
+    var p=num('#em-price'), s=num('#em-straddle'), a=num('#em-actual'), lv=num('#em-lev');
+    var o=$('#em-out');
+    if(!(p>0) || !(s>=0)){o.innerHTML='<div class="lbl">Enter a stock price and a straddle price.</div>';return}
+    var mv=s/p*100, sig=mv*1.25;
+    var h='<div class="lbl">Implied move (≈ straddle)</div><div class="big">±'+pct(mv)+'</div>';
+    h+=row('In dollars','±'+usd(s));
+    h+=row('Expected range',usd(p-s)+' to '+usd(p+s));
+    h+=row('~1σ range (1.25× straddle)',usd(p-s*1.25)+' to '+usd(p+s*1.25)+' (±'+pct(sig)+')');
+    if(isFinite(lv) && lv>=1){
+      var mm=mv*lv;
+      h+=row('Implied move on margin at '+lv+'x','±'+pct(mm,1), mm>=100?'neg':'');
+      if(mm>=100) h+=row('Heads up','A move this size would liquidate you at '+lv+'x','neg');
+    }
+    if(isFinite(a) && mv>0){
+      var r=Math.abs(a)/mv;
+      h+=row('Actual vs implied', r.toFixed(2)+'× the implied move', r>1?'pos':'neg');
+      h+=row('Verdict', r>1?'Bigger than priced in':'Within what was priced in');
+    }
+    o.innerHTML=h;
+  }
+  ['#em-price','#em-straddle','#em-actual','#em-lev'].forEach(function(id){$(id).addEventListener('input',calcEM)}); calcEM();
+
+  /* calc 2: perp position sizer */
+  var dir='long';
+  function setDir(d){
+    dir=d;
+    $('#rk-long').setAttribute('aria-pressed',String(d==='long'));
+    $('#rk-short').setAttribute('aria-pressed',String(d==='short'));
+    calcRisk();
+  }
+  $('#rk-long').addEventListener('click',function(){setDir('long')});
+  $('#rk-short').addEventListener('click',function(){setDir('short')});
+  function calcRisk(){
+    var acct=num('#rk-acct'), rp=num('#rk-risk'), en=num('#rk-entry'), st=num('#rk-stop'), L=num('#rk-lev');
+    var gap=num('#rk-gap'), fee=num('#rk-fee'), mm=num('#rk-mm'), fr=num('#rk-fr'), hrs=num('#rk-hrs');
+    var o=$('#rk-out'), m=$('#rk-msg'); m.innerHTML='';
+    if(!(acct>0)||!(rp>0)||!(en>0)||!(st>0)||!(L>=1)){o.innerHTML='<div class="lbl">Fill in account, risk %, entry, stop and leverage (1x or more).</div>';return}
+    if(!isFinite(gap)||gap<0) gap=0;
+    if(!isFinite(fee)||fee<0) fee=0;
+    if(!isFinite(mm)||mm<0) mm=0;
+    if(!isFinite(fr)) fr=0;
+    if(!isFinite(hrs)||hrs<0) hrs=0;
+    var okSide = dir==='long' ? st<en : st>en;
+    if(!okSide){
+      o.innerHTML='<div class="lbl">Check your stop.</div>';
+      m.innerHTML='<span style="color:var(--down)">For a '+dir+', the stop should be '+(dir==='long'?'below':'above')+' the entry.</span>';
+      return;
+    }
+    var budget=acct*rp/100;
+    var distPct=Math.abs(en-st)/en, gapF=gap/100, feeF=fee/100, mmF=mm/100;
+    var lossFrac=distPct+gapF+2*feeF;
+    var notional=budget/lossFrac;
+    var margin=notional/L;
+    var liqDist=1/L-mmF;
+    var liq = dir==='long' ? en*(1-liqDist) : en*(1+liqDist);
+    var atStop=notional*(distPct+2*feeF), worst=notional*lossFrac;
+    var funding=notional*(fr/100)*hrs;
+    var h='<div class="lbl">Position size</div><div class="big">'+usd(notional)+'</div>';
+    h+=row('Units',(notional/en).toLocaleString('en-US',{maximumFractionDigits:4}));
+    h+=row('Margin needed at '+L+'x',usd(margin)+' ('+pct(margin/acct*100,1)+' of account)');
+    h+=row('Loss if stopped exactly (with fees)',usd(atStop)+' ('+pct(atStop/acct*100,2)+')');
+    h+=row('Worst case with gap allowance',usd(worst)+' ('+pct(worst/acct*100,2)+')');
+    if(liqDist>0) h+=row('Est. liquidation price',usd(liq)+' ('+pct(liqDist*100,1)+' from entry)');
+    else h+=row('Est. liquidation price','at or inside entry','neg');
+    if(hrs>0 && fr!==0) h+=row('Funding over '+hrs+'h if paying',usd(funding));
+    var k=dir==='long'?1:-1, dist=Math.abs(en-st);
+    h+=row('1R / 2R / 3R targets',usd(en+k*dist)+' · '+usd(en+k*2*dist)+' · '+usd(en+k*3*dist),'pos');
+    h+=row('Profit at 2R / 3R (before fees)',usd(notional*distPct*2)+' · '+usd(notional*distPct*3),'pos');
+    o.innerHTML=h;
+
+    var stopMove=distPct+gapF;
+    if(liqDist<=0){
+      m.innerHTML='<span style="color:var(--down)">Leverage is too high for this maintenance margin. You\'d be liquidated at entry.</span>';
+    } else if(stopMove>=liqDist){
+      m.innerHTML='<span style="color:var(--down)"><b>Your stop is beyond liquidation.</b> You\'d be liquidated before the stop fills. Lower the leverage or tighten the stop.</span>';
+    } else if(stopMove*1.5>liqDist){
+      m.innerHTML='<span style="color:var(--ink)"><b>Tight buffer.</b> The stop plus gap uses most of the room before liquidation. Consider less leverage.</span>';
+    } else if(margin>acct){
+      m.innerHTML='<span style="color:var(--down)">This needs more margin than your account holds. Raise the leverage (carefully), widen nothing, or cut the risk %.</span>';
+    } else if(notional<15){
+      m.innerHTML='<span style="color:var(--muted)">That is under the 15 USDC minimum position size on Fomo.</span>';
+    } else {
+      m.innerHTML='<span style="color:var(--accent)">Stop sits inside liquidation with room to spare.</span>';
+    }
+  }
+  ['#rk-acct','#rk-risk','#rk-entry','#rk-stop','#rk-lev','#rk-gap','#rk-fee','#rk-mm','#rk-fr','#rk-hrs'].forEach(function(id){$(id).addEventListener('input',calcRisk)}); calcRisk();
+
+  /* calc 3: expectancy */
+  function calcEX(){
+    var wr=num('#ex-wr'), w=num('#ex-win'), l=num('#ex-loss'), r=num('#ex-r');
+    var o=$('#ex-out');
+    if(!(wr>=0&&wr<=100)||!(w>=0)||!(l>0)){o.innerHTML='<div class="lbl">Enter a win rate (0 to 100), average win and average loss.</div>';return}
+    var p=wr/100, e=p*w-(1-p)*l, be=l/(w+l)*100;
+    var h='<div class="lbl">Expectancy per trade</div><div class="big '+(e>=0?'pos':'neg')+'">'+(e>=0?'+':'−')+Math.abs(e).toFixed(2)+'R</div>';
+    h+=row('Break-even win rate',pct(be,1));
+    h+=row('Your win rate vs break-even',(wr>=be?'+':'−')+Math.abs(wr-be).toFixed(1)+' pts',wr>=be?'pos':'neg');
+    if(isFinite(r)&&r>0){
+      h+=row('Expected profit per trade',(e>=0?'+':'−')+usd(Math.abs(e*r)).replace('-',''),e>=0?'pos':'neg');
+      h+=row('Over 100 trades',(e>=0?'+':'−')+usd(Math.abs(e*r*100)).replace('-',''),e>=0?'pos':'neg');
+    }
+    o.innerHTML=h;
+  }
+  ['#ex-wr','#ex-win','#ex-loss','#ex-r'].forEach(function(id){$(id).addEventListener('input',calcEX)}); calcEX();
+
+  /* time converter */
+  var EVENTS=[
+    ['US CPI (inflation)',8,30],
+    ['Non-farm payrolls (jobs)',8,30],
+    ['Retail sales',8,30],
+    ['US pre-market opens',4,0],
+    ['Common pre-market earnings window (varies)',7,0],
+    ['US cash open',9,30],
+    ['FOMC statement',14,0],
+    ['Fed chair press conference',14,30],
+    ['US cash close',16,0],
+    ['Common after-close earnings (varies)',16,5]
+  ];
+  function parts(date,tz){
+    var f=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'});
+    var o={}; f.formatToParts(date).forEach(function(p){if(p.type!=='literal') o[p.type]=+p.value}); return o;
+  }
+  function instantFromWall(y,m,d,h,mi,tz){
+    var target=Date.UTC(y,m-1,d,h,mi), guess=target;
+    for(var i=0;i<3;i++){
+      var p=parts(new Date(guess),tz);
+      var shown=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute);
+      guess+=target-shown;
+    }
+    return new Date(guess);
+  }
+  var tzSel=$('#tz-sel'), tbody=$('#tz-table tbody');
+  function pad(n){return n<10?'0'+n:''+n}
+  function t12(h,m){var ap=h>=12?'pm':'am';var hh=h%12||12;return hh+':'+pad(m)+' '+ap}
+  function renderTimes(){
+    var tz = tzSel.value==='device' ? (Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC') : tzSel.value;
+    var ny=parts(new Date(),'America/New_York');
+    $('#tz-head').textContent='Your time ('+tz.replace(/_/g,' ')+')';
+    var html='';
+    EVENTS.forEach(function(e){
+      var inst=instantFromWall(ny.year,ny.month,ny.day,e[1],e[2],'America/New_York');
+      var p=parts(inst,tz);
+      var diff=Math.round((Date.UTC(p.year,p.month-1,p.day)-Date.UTC(ny.year,ny.month-1,ny.day))/86400000);
+      var tag = diff===0 ? '' : (diff>0 ? ' <span class="small">(+'+diff+' day'+(diff>1?'s':'')+')</span>' : ' <span class="small">('+diff+' day)</span>');
+      html+='<tr><td>'+e[0]+'</td><td>'+t12(e[1],e[2])+'</td><td><b>'+t12(p.hour,p.minute)+'</b>'+tag+'</td></tr>';
+    });
+    tbody.innerHTML=html;
+  }
+  try{
+    var savedTz=store.get('ttn-tz'); if(savedTz) tzSel.value=savedTz;
+    if(tzSel.value==='') tzSel.value='device';
+    tzSel.addEventListener('change',function(){store.set('ttn-tz',tzSel.value);renderTimes()});
+    renderTimes();
+  }catch(e){
+    tbody.innerHTML='<tr><td colspan="3">Time conversion isn\'t supported in this browser.</td></tr>';
+  }
+
+  /* event card */
+  var ecIds=['tk','ev','when','cons','imp','lev','risk','stop','bull','bear','plan','inv'];
+  function ecVal(k){return ($('#ec-'+k).value||'').trim()}
+  function buildCard(){
+    var tk=ecVal('tk').toUpperCase()||'MARKET';
+    var t='$'+tk+' perp · '+(ecVal('ev')||'Event')+'\n'
+      +'When: '+(ecVal('when')||'–')+'\n'
+      +'Consensus: '+(ecVal('cons')||'–')+'\n'
+      +'Priced in: ±'+(ecVal('imp')||'–')+'%\n\n'
+      +'BULL: '+(ecVal('bull')||'–')+'\n'
+      +'BEAR: '+(ecVal('bear')||'–')+'\n'
+      +'NO TRADE IF: '+(ecVal('inv')||'–')+'\n\n'
+      +'Leverage: '+(ecVal('lev')||'–')+'x · Max risk: '+(ecVal('risk')||'–')+'% of account\n'
+      +'Stop: '+(ecVal('stop')||'–')+'\n'
+      +'Exit plan: '+(ecVal('plan')||'–')+'\n'
+      +'Not financial advice.';
+    $('#ec-out').textContent=t;
+    return t;
+  }
+  ecIds.forEach(function(k){$('#ec-'+k).addEventListener('input',buildCard)}); buildCard();
+  $('#ec-copy').addEventListener('click',function(){
+    var t=buildCard(), msg=$('#ec-msg');
+    function ok(){msg.textContent='Copied.';setTimeout(function(){msg.textContent=''},1800)}
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{document.execCommand('copy');ok()}catch(e){msg.textContent='Select the text above and copy it.'}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback)}else{fallback()}
+  });
+})();
+</script>
+</body>
+</html>
