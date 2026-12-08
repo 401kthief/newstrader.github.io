@@ -159,6 +159,49 @@ dd{margin:2px 0 0;color:var(--muted)}
 /* footer (mirrors the slide footer) */
 footer{padding:48px 0 80px;color:var(--muted);font-size:13px;border-top:2px solid var(--line);margin-top:56px}
 .foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;font-weight:600;margin-bottom:16px}
+
+/* tap-to-define terms */
+.term{appearance:none;-webkit-appearance:none;background:none;border:0;border-bottom:1px solid var(--accent);border-radius:0;padding:0;margin:0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;line-height:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit}
+.term:hover{color:var(--accent)}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.term-demo{font-weight:700;color:var(--ink);border-bottom:1px solid var(--accent)}
+dt .term{font-family:inherit}
+dialog.tm{background:var(--card);color:var(--ink);border:2px solid var(--accent);border-radius:0;padding:0;width:calc(100% - 32px);max-width:560px;max-height:88vh;overflow:auto;margin:auto}
+dialog.tm::backdrop{background:rgba(5,8,12,.8)}
+.tm-box{padding:24px 24px 28px}
+.tm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.tm-head h3{font-size:30px;font-weight:700;margin:0;letter-spacing:.02em}
+.tm-x{flex:0 0 auto;width:44px;height:44px;background:transparent;border:2px solid var(--line);color:var(--ink);font:600 26px/1 var(--font-body);cursor:pointer}
+.tm-x:hover,.tm-x:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.tm-lab{font-family:var(--font-head);font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:16px 0 6px}
+.tm-box p{margin:0;font-size:16px}
+.tm-box .tm-lab{margin:20px 0 8px}
+.tm-ex{background:var(--bg);border:2px solid var(--line);border-left:8px solid var(--accent);padding:14px 16px}
+.tm-svg{width:100%;height:auto;display:block;background:var(--bg);border:2px solid var(--line)}
+.tm-svg text{font:600 12px var(--font-body);fill:var(--muted)}
+.tm-svg .ti{fill:var(--ink)}.tm-svg .ta{fill:var(--accent)}.tm-svg .tr{fill:var(--down)}.tm-svg .td{fill:var(--accent-ink)}
+.tm-svg .a{stroke:var(--accent);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tm-svg .m{stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.tm-svg .r{stroke:var(--down);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tm-svg .d{stroke-dasharray:5 5}
+.tm-svg .l{stroke:var(--line);stroke-width:2}
+.tm-svg .sa{stroke:var(--accent);stroke-width:2}
+.tm-svg .sr{stroke:var(--down);stroke-width:2}
+.tm-svg .fa{fill:var(--accent)}.tm-svg .fr{fill:var(--down)}.tm-svg .fm{fill:var(--line)}.tm-svg .fc{fill:var(--card)}.tm-svg .fi{fill:var(--ink)}
+
+/* fomo card */
+.fomo-card{border-left:8px solid var(--accent)}
+.fomo-card h3{font-size:40px;font-weight:700;letter-spacing:.02em;margin:0 0 10px}
+.fomo-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+.fomo-facts li{background:var(--bg);border:2px solid var(--line);padding:12px 14px;font-size:14px;line-height:1.45}
+.fomo-facts b{display:block;font-family:var(--font-head);font-weight:500;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+@media(max-width:700px){.fomo-facts{grid-template-columns:minmax(0,1fr)}}
+.fomo-card .btn{margin-top:4px}
+.fomo-deal{margin:16px 0 0;padding:14px 16px;background:var(--accent-soft);border:2px solid var(--accent);font-weight:700;color:var(--ink)}
+#tm-card p{margin:0 0 12px;font-size:16px}
+#tm-card p.small{font-size:13px}
+#tm-card p.fomo-deal{margin:16px 0 0}
+#tm-card .fomo-facts{margin:16px 0}
 </style>
 </head>
 <body data-level="beginner">
@@ -181,6 +224,8 @@ footer{padding:48px 0 80px;color:var(--muted);font-size:13px;border-top:2px soli
     <div class="chip"><p class="chip-label">Options</p><p class="chip-val">Analysis only</p></div>
     <div class="chip"><p class="chip-label">The rule</p><p class="chip-val">Cut losses, run winners</p></div>
   </div>
+
+  <p class="small tip" style="margin:6px 0 0">Tip: tap any <span class="term-demo">bold word with a green underline</span> for a quick definition, example and diagram.</p>
 
   <h2 style="margin-top:28px;font-size:24px">First, what's your experience level?</h2>
   <div class="toggle" role="group" aria-label="Experience level">
@@ -462,21 +507,23 @@ footer{padding:48px 0 80px;color:var(--muted);font-size:13px;border-top:2px soli
 <section id="glossary">
   <p class="kicker">Quick terms</p>
   <h2>Glossary.</h2>
-  <div class="card"><dl>
-    <dt>Perp</dt><dd>A perpetual future. Tracks an asset's price with no expiry, traded with margin and leverage.</dd>
-    <dt>Leverage</dt><dd>Position size divided by the margin you post. 10x means $1,000 controls $10,000.</dd>
-    <dt>Margin</dt><dd>The collateral that backs your position.</dd>
-    <dt>Liquidation</dt><dd>Forced closure when margin falls below the maintenance level.</dd>
-    <dt>Mark price</dt><dd>The reference price used for liquidations and stop triggers.</dd>
-    <dt>Funding rate</dt><dd>Payments between longs and shorts that keep the perp near the spot price. Paid hourly on Fomo.</dd>
-    <dt>Consensus</dt><dd>The average analyst forecast for a number, like EPS or CPI.</dd>
-    <dt>Priced in</dt><dd>Expectations already reflected in today's price.</dd>
-    <dt>Implied move</dt><dd>The size of move the options market is pricing for an event.</dd>
-    <dt>Implied volatility (IV)</dt><dd>The market's expected volatility, derived from option prices.</dd>
-    <dt>Skew</dt><dd>The difference in implied volatility between puts and calls.</dd>
-    <dt>R-multiple</dt><dd>Profit or loss in units of initial risk. A 2R win is twice what you risked.</dd>
-    <dt>Slippage</dt><dd>The difference between the price you expected and the price you got.</dd>
-  </dl></div>
+  <p class="lead">What Fomo is, and every term from this page in one place. Tap any term for a definition, example and diagram.</p>
+  <div class="card fomo-card" id="fomo">
+    <p class="kicker">The platform</p>
+    <h3>Fomo</h3>
+    <p>Fomo is the app I trade on. It's a web and mobile app where you can trade crypto and <button type="button" class="term" data-term="perp">perps</button> on stocks, indices, commodities and pre-IPO companies from one place. Fomo builds the app. Order matching, liquidations and custody run on third-party protocols (Hyperliquid and Trade[XYZ]).</p>
+    <ul class="fomo-facts">
+      <li><b>Fees</b>0.05% per trade plus the protocol's fee, on the full position size, on open and close.</li>
+      <li><b>Minimum</b>15 USDC per position, including leverage.</li>
+      <li><b>Funding</b>Paid hourly between longs and shorts.</li>
+      <li><b>Margin</b>Isolated or cross, chosen per position.</li>
+    </ul>
+    <p class="small">Details are from Fomo's published pages as of December 2026 and can change. Check the app. Not available in the U.S. or to U.S. persons, and may be restricted in other countries. Perps are high risk and you can lose your entire margin.</p>
+    <p class="small">This is my referral link. If you sign up through it, I may earn a reward.</p>
+    <a class="btn" href="https://fomo.family/r/401kthief" target="_blank" rel="noopener noreferrer sponsored">Open Fomo ↗</a>
+    <p class="fomo-deal">Signups using my link receive 10% off fees.</p>
+  </div>
+  <div class="card"><dl id="gl-list"></dl></div>
 </section>
 
 </main>
@@ -722,6 +769,254 @@ footer{padding:48px 0 80px;color:var(--muted);font-size:13px;border-top:2px soli
     }
     if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fallback)}else{fallback()}
   });
+})();
+</script>
+<dialog class="tm" id="tm" aria-labelledby="tm-title">
+  <div class="tm-box">
+    <div class="tm-head"><h3 id="tm-title"></h3><button type="button" class="tm-x" id="tm-close" aria-label="Close">×</button></div>
+    <div id="tm-std">
+      <p class="tm-lab">Definition</p><p id="tm-def"></p>
+      <p class="tm-lab">Example</p><p class="tm-ex" id="tm-ex"></p>
+      <p class="tm-lab">Diagram</p><div id="tm-fig"></div>
+    </div>
+    <div id="tm-card" hidden></div>
+  </div>
+</dialog>
+<script>
+(function(){
+  'use strict';
+  function svg(label, inner){
+    return '<svg class="tm-svg" viewBox="0 0 360 170" role="img" aria-label="'+label+'">'+inner+'</svg>';
+  }
+
+  /* Each term: k (key), t (title), re (pattern used to find it in the text), d (definition), e (example), g (diagram) */
+  var TERMS = [
+    { k:'fomo', t:'Fomo', re:/\bFomo\b/, card:true, nolist:true, d:'', e:'', g:'' },
+
+    { k:'ivcrush', t:'IV crush', re:/\bIV crush\b/i,
+      d:`The sharp drop in implied volatility right after an event, once the uncertainty is gone.`,
+      e:`IV is 75% before earnings and 45% after. Option prices fall even if the stock barely moves. For a perp trader it's a hint that the biggest swings are often over quickly.`,
+      g:svg('Diagram: implied volatility builds into an event then drops sharply',
+        `<line class="m d" x1="200" y1="24" x2="200" y2="150"/><text x="206" y="38">Event</text><path class="a" d="M30 135C90 132 150 110 200 55"/><path class="r" d="M200 55L222 128C260 138 300 138 340 138"/><text class="ta" x="40" y="108">IV builds</text><text class="tr" x="232" y="104">IV crush</text>`) },
+
+    { k:'iv', t:'Implied volatility (IV)', re:/\bimplied volatility\b|\bIV\b/,
+      d:`The market's expected size of price swings, worked out from option prices. Higher IV means bigger moves are expected.`,
+      e:`A stock normally has 40% IV, but 75% going into earnings. The options market is pricing in an unusually big move.`,
+      g:svg('Diagram: low implied volatility means small swings, high means big swings',
+        `<text class="ta" x="20" y="22">Low IV: small swings priced in</text><path class="a" d="M20 52q20 -8 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/><text class="tr" x="20" y="92">High IV: big swings priced in</text><path class="r" d="M20 130q20 -26 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0"/>`) },
+
+    { k:'impliedmove', t:'Implied move', re:/\bimplied moves?\b/i,
+      d:`The size of price move the options market is pricing in for an event, often read from the at-the-money straddle.`,
+      e:`Stock at $200, straddle costs $12. The implied move is ±6%, a range of $188 to $212. At 5x leverage that is ±30% of your margin.`,
+      g:svg('Diagram: a cone showing the expected price range around the current price',
+        `<polygon points="40,85 320,35 320,135" fill="var(--accent)" fill-opacity=".15" stroke="var(--accent)" stroke-width="2"/><circle class="fa" cx="40" cy="85" r="6"/><text class="ti" x="40" y="108" text-anchor="middle">$200 now</text><text class="ta" x="320" y="26" text-anchor="end">+6% = $212</text><text class="ta" x="320" y="156" text-anchor="end">−6% = $188</text><text x="190" y="90" text-anchor="middle">Expected range</text>`) },
+
+    { k:'maintenance', t:'Maintenance margin', re:/\bmaintenance (?:margin|level)\b/i,
+      d:`The minimum margin your position must keep to stay open. If your margin plus profit or loss falls below it, the position is liquidated.`,
+      e:`If maintenance margin is 1% of a $10,000 position, you need at least $100 of equity left. Drop below that and you're closed out.`,
+      g:svg('Diagram: account equity falling to the maintenance level and being liquidated',
+        `<text x="20" y="28">Margin + profit or loss</text><path class="a" d="M20 45L100 60 180 95 250 122"/><line class="r d" x1="20" y1="122" x2="340" y2="122"/><text class="tr" x="20" y="142">Maintenance level</text><circle class="fr" cx="250" cy="122" r="6"/><text class="tr" x="250" y="150" text-anchor="middle">Liquidated</text>`) },
+
+    { k:'isolated', t:'Isolated vs cross margin', re:/\bisolated(?: margin)?\b|\bcross margin\b/i,
+      d:`Isolated: each position has its own margin, and the most you can lose on it is that margin. Cross: all positions share your whole balance. That can keep a trade alive longer, but puts more of your account at risk.`,
+      e:`You hold two trades with $200 margin each. In isolated mode, a wipe-out on one costs $200. In cross mode, it can also draw on the rest of your balance.`,
+      g:svg('Diagram: isolated margin gives each trade its own margin, cross margin shares one pool',
+        `<line class="l" x1="180" y1="14" x2="180" y2="156"/><text class="ti" x="95" y="24" text-anchor="middle">ISOLATED</text><rect class="fm" x="26" y="40" width="64" height="40"/><text class="ti" x="58" y="64" text-anchor="middle">Trade A</text><rect class="fa" x="26" y="84" width="64" height="12"/><rect class="fm" x="98" y="40" width="64" height="40"/><text class="ti" x="130" y="64" text-anchor="middle">Trade B</text><rect class="fa" x="98" y="84" width="64" height="12"/><text x="95" y="124" text-anchor="middle">Each trade risks only</text><text x="95" y="140" text-anchor="middle">its own margin</text><text class="ti" x="265" y="24" text-anchor="middle">CROSS</text><rect class="fm" x="198" y="40" width="64" height="40"/><text class="ti" x="230" y="64" text-anchor="middle">Trade A</text><rect class="fm" x="270" y="40" width="64" height="40"/><text class="ti" x="302" y="64" text-anchor="middle">Trade B</text><rect class="fa" x="198" y="84" width="136" height="12"/><text x="265" y="124" text-anchor="middle">One shared pool backs</text><text x="265" y="140" text-anchor="middle">every position</text>`) },
+
+    { k:'margin', t:'Margin', re:/\bmargin\b/i,
+      d:`The collateral you lock up to open and hold a leveraged position. It's the first thing you lose if the trade goes wrong.`,
+      e:`Open a $3,000 position at 10x and $300 of your balance is locked as margin. The other $700 of a $1,000 account stays free.`,
+      g:svg('Diagram: an account balance split into locked margin and free balance',
+        `<text class="ti" x="30" y="52">Account: $1,000</text><rect class="fm" x="30" y="60" width="300" height="40"/><rect class="fa" x="30" y="60" width="90" height="40"/><text class="td" x="75" y="85" text-anchor="middle">$300 margin</text><text class="ti" x="225" y="85" text-anchor="middle">$700 free</text><text x="30" y="128">Margin is locked while the position is open.</text>`) },
+
+    { k:'liquidation', t:'Liquidation', re:/\bliquidat(?:ion|ed|e)\b/i,
+      d:`When your margin falls below the maintenance level, the exchange closes your position automatically. You lose the margin you posted on it.`,
+      e:`Long at $100 with 10x leverage and 1% maintenance margin: liquidation is around $91, a 9% drop. Your stop needs to sit well above that.`,
+      g:svg('Diagram: a stop above the liquidation price fills first',
+        `<line class="m d" x1="20" y1="40" x2="340" y2="40"/><text x="340" y="32" text-anchor="end">Entry $100</text><line class="m d" x1="20" y1="100" x2="340" y2="100"/><text x="340" y="92" text-anchor="end">Stop $97</text><line class="r d" x1="20" y1="140" x2="340" y2="140"/><text class="tr" x="340" y="132" text-anchor="end">Liquidation ~$91</text><path class="a" d="M20 40L100 62 170 100"/><circle class="fa" cx="170" cy="100" r="6"/><text class="ta" x="182" y="118">Stop fills first</text>`) },
+
+    { k:'markprice', t:'Mark price', re:/\bmark price\b/i,
+      d:`A smoothed reference price used to trigger liquidations and stop losses, so a single odd trade doesn't set them off. In a genuinely fast move it still follows the market down.`,
+      e:`A thin-market spike takes the last traded price down 4% for a second. The mark price barely moves, so your stop isn't triggered by the blip.`,
+      g:svg('Diagram: a noisy last price versus a smooth mark price',
+        `<text class="ta" x="20" y="22">Mark price: triggers stops and liquidation</text><text x="20" y="40">Last price: noisy</text><path class="m" d="M20 90L50 80 80 100 110 70 140 126 160 76 200 95 240 80 280 100 340 85"/><path class="a" d="M20 90C100 88 200 92 340 86"/><line class="r d" x1="20" y1="148" x2="340" y2="148"/><text class="tr" x="340" y="142" text-anchor="end">Liquidation level</text>`) },
+
+    { k:'funding', t:'Funding rate', re:/\bfunding(?: rate)?\b/i,
+      d:`A payment between longs and shorts that keeps the perp price close to spot. On Fomo it's paid hourly. If the perp trades above spot, longs pay shorts. If it trades below, shorts pay longs.`,
+      e:`At 0.01% per hour on a $10,000 long, you pay about $1 an hour. Over 6 hours that's roughly $6.`,
+      g:svg('Diagram: longs pay shorts every hour when the perp trades above spot',
+        `<rect class="fm" x="30" y="50" width="100" height="56"/><text class="ti" x="80" y="84" text-anchor="middle">LONGS</text><rect class="fm" x="230" y="50" width="100" height="56"/><text class="ti" x="280" y="84" text-anchor="middle">SHORTS</text><line class="a" x1="132" y1="78" x2="222" y2="78"/><polygon class="fa" points="228,78 216,70 216,86"/><text class="ta" x="180" y="66" text-anchor="middle">pays hourly</text><text x="180" y="132" text-anchor="middle">Perp above spot: longs pay shorts</text><text x="180" y="152" text-anchor="middle">Perp below spot: shorts pay longs</text>`) },
+
+    { k:'takeprofit', t:'Take profit', re:/\btake[ -]profit\b/i,
+      d:`An order that closes your position (or part of it) at a profit target you set in advance.`,
+      e:`Long at $100, stop at $97, take profit at $106 (2R). If the mark price reaches $106, the position closes automatically and the profit is banked.`,
+      g:svg('Diagram: price rises to a target and the position closes automatically',
+        `<circle class="fi" cx="20" cy="130" r="5"/><path class="a" d="M20 130L90 110 150 120 230 70 270 50"/><line class="a d" x1="20" y1="50" x2="340" y2="50"/><text class="ta" x="340" y="42" text-anchor="end">Target (take profit)</text><circle class="fa" cx="270" cy="50" r="6"/><text x="270" y="104" text-anchor="middle">Closes, profit banked</text>`) },
+
+    { k:'trailing', t:'Trailing stop', re:/\btrail(?:ing)?(?: the)? stop\b|\btrail\b/i,
+      d:`A stop you move up behind the price (down, for a short) as the trade works, so profit is locked in while the winner keeps running. It never moves against you.`,
+      e:`Long at $100, stop at $97. Price reaches $110, so you raise the stop to $106. If it then falls, you exit around $106 instead of $97.`,
+      g:svg('Diagram: a stop that trails up behind a rising price and exits on a pullback',
+        `<text x="20" y="22">Stop trails up behind price, never down</text><circle class="fi" cx="20" cy="130" r="5"/><path class="a" d="M20 130L70 100 100 110 150 70 180 80 240 40 270 50 300 70"/><path class="r d" d="M20 150H70V125H150V95H240V60H285"/><circle class="fr" cx="285" cy="60" r="6"/><text class="tr" x="340" y="120" text-anchor="end">Exit, profit locked in</text>`) },
+
+    { k:'stoploss', t:'Stop loss', re:/\bstop loss(?:es)?\b|\bstops?\b/i,
+      d:`An order that closes your position automatically if price reaches a level you chose, capping the loss.`,
+      e:`Long at $100 with a stop at $97. If the mark price hits $97, the position closes and you've lost 1R.`,
+      g:svg('Diagram: price falls to the stop and the position is closed automatically',
+        `<circle class="fi" cx="20" cy="60" r="5"/><text x="30" y="52">Entry</text><path class="a" d="M20 60L100 90 160 130"/><path class="m d" d="M160 130L240 150 330 158"/><line class="r d" x1="20" y1="130" x2="340" y2="130"/><text class="tr" x="340" y="122" text-anchor="end">Stop</text><circle class="fr" cx="160" cy="130" r="6"/><text class="tr" x="172" y="112">Closed automatically</text><text x="20" y="156">Loss capped at the stop</text>`) },
+
+    { k:'slippage', t:'Slippage', re:/\bslippage\b/i,
+      d:`The difference between the price you expected and the price you actually got. It's worse in fast markets.`,
+      e:`Your stop is $97, but price jumps through it and fills at $96.50. That's $0.50 of slippage, so you lose more than the 1R you planned.`,
+      g:svg('Diagram: price falls through the stop and fills below it',
+        `<path class="a" d="M20 30L110 52 150 120"/><line class="m d" x1="20" y1="75" x2="340" y2="75"/><text x="340" y="67" text-anchor="end">Stop $97</text><line class="r" x1="150" y1="75" x2="150" y2="120"/><circle class="fr" cx="150" cy="120" r="6"/><text class="tr" x="162" y="102">Slippage</text><text x="162" y="134">Filled $96.50</text>`) },
+
+    { k:'gap', t:'Gap', re:/\bgaps?(?: allowance)?\b(?! between)/i,
+      d:`When price jumps from one level to another with no trades in between. A stop can't fill at the level you set, it fills at the next available price. A gap allowance is the extra room you add to your sizing to cover this.`,
+      e:`A stock closes at $100 and reopens at $94 after bad results. A stop at $97 fills near $94, not $97.`,
+      g:svg('Diagram: price jumps past the stop with no trades in between',
+        `<line class="r d" x1="20" y1="105" x2="340" y2="105"/><text class="tr" x="20" y="97">Your stop</text><path class="a" d="M20 55L100 62 150 78"/><line class="m d" x1="150" y1="78" x2="190" y2="140"/><path class="a" d="M190 140L250 150 330 142"/><circle class="fr" cx="190" cy="140" r="6"/><text x="206" y="124">No trades in between</text><text class="tr" x="178" y="156" text-anchor="end">Filled here</text>`) },
+
+    { k:'sellthenews', t:'Sell the news', re:/\bsell the news\b/i,
+      d:`When a stock falls after good news, because traders who bought ahead of it take profits on the announcement.`,
+      e:`A chip maker beats estimates and raises guidance, but it had already run up 20% into the report. Traders sell, and it drops 5% the next day.`,
+      g:svg('Diagram: price rallies into good news then falls anyway',
+        `<path class="a" d="M20 135C80 130 130 85 190 45"/><path class="r" d="M190 45L260 95 330 125"/><line class="m d" x1="190" y1="24" x2="190" y2="150"/><text x="196" y="38">Good news</text><text x="20" y="104">Rallied into it</text><text x="340" y="150" text-anchor="end">Sold on the news</text>`) },
+
+    { k:'pricedin', t:'Priced in', re:/\bpriced[- ]in\b/i,
+      d:`Expectations that are already reflected in the current price. Only new information, a surprise, moves it.`,
+      e:`A stock rallies 15% in the two weeks before earnings. The great result everyone expected arrives and the price barely moves, because the good news was already in it.`,
+      g:svg('Diagram: price rallies into earnings then stays flat on an in-line result',
+        `<path class="a" d="M20 135C80 130 130 95 195 60L205 60 340 62"/><line class="m d" x1="205" y1="24" x2="205" y2="150"/><text x="211" y="38">Earnings</text><text x="20" y="40">Rallied into the report</text><text x="340" y="96" text-anchor="end">Great result, price flat:</text><text x="340" y="112" text-anchor="end">already priced in</text>`) },
+
+    { k:'consensus', t:'Consensus', re:/\bconsensus\b/i,
+      d:`The average of analysts' forecasts for a number like earnings per share or CPI. Markets react to the result versus consensus, not to the number on its own.`,
+      e:`Consensus EPS is $1.00. The company reports $1.10, a beat. If traders were hoping for $1.20, the stock can still fall.`,
+      g:svg('Diagram: analysts forecasts clustered around the consensus average',
+        `<line class="m" x1="30" y1="108" x2="330" y2="108"/><line class="a d" x1="175" y1="50" x2="175" y2="108"/><text class="ta" x="175" y="42" text-anchor="middle">Consensus (average)</text><circle class="fi" cx="110" cy="99" r="6"/><circle class="fi" cx="135" cy="99" r="6"/><circle class="fi" cx="150" cy="99" r="6"/><circle class="fi" cx="150" cy="87" r="6"/><circle class="fi" cx="168" cy="99" r="6"/><circle class="fi" cx="168" cy="87" r="6"/><circle class="fi" cx="184" cy="99" r="6"/><circle class="fi" cx="202" cy="99" r="6"/><circle class="fi" cx="202" cy="87" r="6"/><circle class="fi" cx="236" cy="99" r="6"/><text x="180" y="132" text-anchor="middle">Analysts' forecasts</text><text x="180" y="154" text-anchor="middle">Result above = beat, below = miss</text>`) },
+
+    { k:'skew', t:'Skew', re:/\bskew\b/i,
+      d:`The difference in implied volatility between puts and calls. It shows whether the market is paying more for downside or upside protection.`,
+      e:`Puts trade at 60% IV while calls trade at 50%. Traders are paying up for downside protection, so fear is already priced in.`,
+      g:svg('Diagram: implied volatility is higher for puts than calls',
+        `<line class="m" x1="30" y1="140" x2="330" y2="140"/><path class="a" d="M30 35C70 70 110 105 170 112S270 110 330 98"/><text x="30" y="158">Puts</text><text x="180" y="158" text-anchor="middle">At the money</text><text x="330" y="158" text-anchor="end">Calls</text><text class="tr" x="100" y="34">Higher IV = more demand for protection</text>`) },
+
+    { k:'straddle', t:'Straddle', re:/\bstraddle\b/i,
+      d:`Buying a call and a put at the same strike. Its price roughly shows how big a move the market expects.`,
+      e:`A $200 strike call costs $7 and the put costs $5. The straddle is $12, so the market expects about a 6% move.`,
+      g:svg('Diagram: a straddle only profits if the price moves far enough either way',
+        `<text class="ta" x="180" y="16" text-anchor="middle">Profit only if the move is big enough</text><line class="m d" x1="30" y1="85" x2="330" y2="85"/><path class="a" d="M30 30L180 125 330 30"/><line class="m d" x1="180" y1="30" x2="180" y2="125"/><text x="180" y="148" text-anchor="middle">Same strike, call + put</text><text x="336" y="78" text-anchor="end">Break-even</text>`) },
+
+    { k:'greeks', t:'Greeks', re:/\bgreeks?\b/i,
+      d:`Numbers that measure how an option's price responds to changes: delta (price), gamma (how delta changes), vega (volatility) and theta (time). I read them for analysis. I don't trade options.`,
+      e:`High vega going into earnings shows how much of an option's price is the event itself. That tells me how big a move the market expects.`,
+      g:svg('Diagram: the four main option greeks',
+        `<rect class="fc l" x="20" y="16" width="150" height="60"/><text class="ta" x="32" y="42" style="font-size:15px">Δ Delta</text><text x="32" y="62">Price sensitivity</text><rect class="fc l" x="190" y="16" width="150" height="60"/><text class="ta" x="202" y="42" style="font-size:15px">Γ Gamma</text><text x="202" y="62">How delta changes</text><rect class="fc l" x="20" y="92" width="150" height="60"/><text class="ta" x="32" y="118" style="font-size:15px">V Vega</text><text x="32" y="138">Sensitivity to IV</text><rect class="fc l" x="190" y="92" width="150" height="60"/><text class="ta" x="202" y="118" style="font-size:15px">Θ Theta</text><text x="202" y="138">Time decay</text>`) },
+
+    { k:'rmultiple', t:'R-multiple', re:/\bR-multiple\b|\b\d+R\b/,
+      d:`Profit or loss measured in units of what you risked. 1R is the distance from entry to stop.`,
+      e:`You risk $50 per trade (1R). Winning $125 is +2.5R. Losing $50 is −1R.`,
+      g:svg('Diagram: a ladder of price levels measured in R from the stop',
+        `<line class="sa" x1="100" y1="25" x2="330" y2="25"/><text class="ta" x="90" y="29" text-anchor="end">+3R</text><line class="sa" x1="100" y1="55" x2="330" y2="55"/><text class="ta" x="90" y="59" text-anchor="end">+2R</text><line class="sa" x1="100" y1="85" x2="330" y2="85"/><text class="ta" x="90" y="89" text-anchor="end">+1R</text><line class="m" x1="100" y1="115" x2="330" y2="115"/><text class="ti" x="90" y="119" text-anchor="end">Entry</text><line class="sr" x1="100" y1="145" x2="330" y2="145"/><text class="tr" x="90" y="149" text-anchor="end">Stop −1R</text><text x="330" y="134" text-anchor="end">1R = entry to stop</text>`) },
+
+    { k:'expectancy', t:'Expectancy', re:/\bexpectancy\b/i,
+      d:`The average result per trade, in R, given your win rate and your average win and loss.`,
+      e:`40% win rate, wins average 2.5R, losses 1R: 0.4 × 2.5 − 0.6 × 1 = +0.4R per trade. The break-even win rate is 28.6%.`,
+      g:svg('Diagram: ten trades with six small losses and four larger wins',
+        `<line class="m" x1="24" y1="95" x2="336" y2="95"/><rect class="fr" x="30" y="95" width="22" height="20"/><rect class="fr" x="61" y="95" width="22" height="20"/><rect class="fa" x="92" y="45" width="22" height="50"/><rect class="fr" x="123" y="95" width="22" height="20"/><rect class="fr" x="154" y="95" width="22" height="20"/><rect class="fa" x="185" y="45" width="22" height="50"/><rect class="fr" x="216" y="95" width="22" height="20"/><rect class="fa" x="247" y="45" width="22" height="50"/><rect class="fr" x="278" y="95" width="22" height="20"/><rect class="fa" x="309" y="45" width="22" height="50"/><text class="ti" x="180" y="142" text-anchor="middle">10 trades: 6 losses (−1R), 4 wins (+2.5R)</text><text class="ta" x="180" y="160" text-anchor="middle">Net +4R = +0.4R per trade</text>`) },
+
+    { k:'leverage', t:'Leverage', re:/\bleverag(?:e|ed)\b/i,
+      d:`Position size divided by the margin you post. It multiplies your gains and your losses by the same amount.`,
+      e:`At 10x, $1,000 of margin controls $10,000. A 5% move against you costs $500, half your margin. At 20x ($500 margin for the same $10,000) that same move wipes it out.`,
+      g:svg('Diagram: a small margin controlling a position ten times larger',
+        `<rect class="fa" x="60" y="140" width="80" height="10"/><text class="ti" x="100" y="128" text-anchor="middle">$1,000 margin</text><rect class="fm sa" x="220" y="50" width="80" height="100"/><text class="ti" x="260" y="40" text-anchor="middle">$10,000 position</text><text class="ta" x="180" y="108" text-anchor="middle" style="font-size:22px">10x</text>`) },
+
+    { k:'perp', t:'Perp (perpetual future)', re:/\bperps?\b|\bperpetual futures?\b/i,
+      d:`A perpetual future tracks the price of an asset with no expiry date. You post margin, choose leverage and go long or short. Funding payments between longs and shorts keep it close to the real price.`,
+      e:`You go long an NVDA perp at $200 with $500 of margin at 10x. That's a $5,000 position. If NVDA rises 3%, the position gains $150.`,
+      g:svg('Diagram: a perp price tracking the spot price with no expiry',
+        `<path class="m" d="M20 120C60 100 90 125 130 100S200 80 240 95 310 50 340 55"/><path class="a" d="M20 114C60 94 90 119 130 94S200 74 240 89 310 44 340 49"/><text class="ta" x="20" y="28">Perp price</text><text x="20" y="46">Spot price</text><text x="340" y="156" text-anchor="end">No expiry date</text>`) }
+  ];
+
+  var BY = {}; TERMS.forEach(function(t){BY[t.k]=t});
+
+  /* ---------- wrap the first mention of each term in every section ---------- */
+  var EXC = 'h1,h2,h3,h4,button,label,input,select,textarea,pre,summary,th,svg,script,style,footer,.out,.msg,.kicker,.chip,.toggle,.topbar,.tip,.step .n,.callout > b:first-child,#glossary';
+  function textNodes(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p=n.parentElement;
+      if(!p || p.closest(EXC) || p.closest('.term')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }});
+    var a=[],n; while((n=w.nextNode())) a.push(n); return a;
+  }
+  function wrapFirst(root, term){
+    var nodes=textNodes(root);
+    for(var i=0;i<nodes.length;i++){
+      var m=term.re.exec(nodes[i].nodeValue);
+      if(!m) continue;
+      var mid=nodes[i].splitText(m.index);
+      mid.splitText(m[0].length);
+      var b=document.createElement('button');
+      b.type='button'; b.className='term'; b.setAttribute('data-term',term.k);
+      b.textContent=m[0];
+      mid.parentNode.replaceChild(b,mid);
+      return true;
+    }
+    return false;
+  }
+  var roots=[document.querySelector('header.hero')].concat([].slice.call(document.querySelectorAll('main > section:not(#glossary)')));
+  roots.forEach(function(r){ if(r) TERMS.forEach(function(t){ wrapFirst(r,t); }); });
+
+  /* ---------- glossary list at the bottom: every term, tappable ---------- */
+  var gl=document.getElementById('gl-list');
+  if(gl){
+    TERMS.filter(function(t){return !t.nolist}).sort(function(a,b){return a.t.localeCompare(b.t)}).forEach(function(t){
+      var dt=document.createElement('dt'), btn=document.createElement('button');
+      btn.type='button'; btn.className='term'; btn.setAttribute('data-term',t.k); btn.textContent=t.t;
+      dt.appendChild(btn);
+      var dd=document.createElement('dd'); dd.textContent=t.d;
+      gl.appendChild(dt); gl.appendChild(dd);
+    });
+  }
+
+  /* ---------- the pop-up ---------- */
+  var dlg=document.getElementById('tm');
+  if(!dlg) return;
+  var elT=document.getElementById('tm-title'), elD=document.getElementById('tm-def'), elE=document.getElementById('tm-ex'), elG=document.getElementById('tm-fig'), std=document.getElementById('tm-std'), cardBox=document.getElementById('tm-card');
+  function lock(on){ document.body.style.overflow = on ? 'hidden' : ''; }
+  function openTerm(k){
+    var t=BY[k]; if(!t) return;
+    elT.textContent=t.t;
+    if(t.card){
+      std.hidden=true; cardBox.hidden=false; cardBox.innerHTML='';
+      var src=document.getElementById('fomo');
+      if(src) [].forEach.call(src.children,function(ch){
+        if(ch.classList.contains('kicker')||ch.tagName==='H3') return;
+        cardBox.appendChild(ch.cloneNode(true));
+      });
+    } else {
+      cardBox.hidden=true; cardBox.innerHTML=''; std.hidden=false;
+      elD.textContent=t.d; elE.textContent=t.e; elG.innerHTML=t.g;
+    }
+    if(typeof dlg.showModal==='function'){ if(!dlg.open) dlg.showModal(); } else { dlg.setAttribute('open',''); }
+    lock(true);
+    dlg.scrollTop=0;
+  }
+  function closeTerm(){
+    if(typeof dlg.close==='function'){ if(dlg.open) dlg.close(); } else { dlg.removeAttribute('open'); }
+    lock(false);
+  }
+  dlg.addEventListener('close',function(){lock(false)});
+  dlg.addEventListener('cancel',function(){lock(false)});
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) closeTerm(); });
+  document.getElementById('tm-close').addEventListener('click',closeTerm);
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('.term[data-term]');
+    if(b){ e.preventDefault(); openTerm(b.getAttribute('data-term')); }
+  });
+  window.__terms = {open:openTerm, keys:TERMS.map(function(t){return t.k})};
 })();
 </script>
 </body>
